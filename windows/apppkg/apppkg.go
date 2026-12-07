@@ -1,4 +1,4 @@
-// Package apppkg builds the SP Tool distribution ZIP (Turbo_Designs_SP_Tool.zip) from an SPTool.exe.
+// Package apppkg builds the SP Tool distribution ZIP (XVY_SP_Tool.zip) from an SPTool.exe.
 package apppkg
 
 import (
@@ -10,14 +10,14 @@ import (
 	"time"
 )
 
-const appZipFolder = "Turbo Designs SP Tool/"
+const appZipFolder = "XVY SP Tool/"
 
 func readmeText(v string) string {
 	return strings.Join([]string{
-		"SP Tool von Turbo Design - Version " + v,
+		"XVY SP Tool von XV¥ Kaiserreich - Version " + v,
 		"",
 		"1. ZIP entpacken.",
-		"2. SPTool.exe doppelklicken (installiert/aktualisiert und startet SP Tool).",
+		"2. SPTool.exe doppelklicken (installiert/aktualisiert und startet XVY SP Tool).",
 		"3. Windows-Warnung: \"Weitere Informationen\" -> \"Trotzdem ausfuehren\".",
 		"4. Mit Discord anmelden und deinen Lizenz-Key eingeben.",
 		"   Die Lizenz wird an deine Discord-ID und deinen PC (Hardware-ID) gebunden.",
@@ -27,7 +27,7 @@ func readmeText(v string) string {
 	}, "\r\n")
 }
 
-// Build returns the ZIP: "Turbo Designs SP Tool/SPTool.exe" + "LIES MICH.txt".
+// Build returns the ZIP: "XVY SP Tool/SPTool.exe" + "LIES MICH.txt".
 func Build(exePath, v string) ([]byte, error) {
 	exe, err := os.Open(exePath)
 	if err != nil {

@@ -50,8 +50,8 @@ var webFS embed.FS
 var version = "dev" // set with -ldflags "-X main.version=…"
 
 const (
-	appName   = "SP Tool"
-	publisher = "Turbo Design"
+	appName   = "XVY SP Tool"
+	publisher = "XV¥ Kaiserreich"
 	exeName   = "SPTool.exe"
 	uninstKey = `HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\SPTool`
 )
@@ -162,7 +162,8 @@ func install(self string) {
 	// Shortcuts: Start menu + desktop (via the Windows Script Host COM object).
 	ps := fmt.Sprintf(`$w=New-Object -ComObject WScript.Shell;`+
 		`foreach($p in @([Environment]::GetFolderPath('Programs'),[Environment]::GetFolderPath('Desktop'))){`+
-		`$s=$w.CreateShortcut((Join-Path $p 'SP Tool.lnk'));$s.TargetPath=%s;$s.WorkingDirectory=%s;$s.IconLocation=%s;$s.Description='SP Tool - FiveM Soundpack Creator';$s.Save()}`,
+		`Remove-Item (Join-Path $p 'SP Tool.lnk') -Force -ErrorAction SilentlyContinue;`+ // shortcut name before the XVY rename
+		`$s=$w.CreateShortcut((Join-Path $p 'XVY SP Tool.lnk'));$s.TargetPath=%s;$s.WorkingDirectory=%s;$s.IconLocation=%s;$s.Description='XVY SP Tool - FiveM Soundpack Creator';$s.Save()}`,
 		psQuote(target), psQuote(installDir), psQuote(target+",0"))
 	if err := hidden("powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", ps).Run(); err != nil {
 		log.Println("shortcuts:", err)
@@ -189,15 +190,15 @@ func install(self string) {
 }
 
 func uninstall() {
-	if msgBox("SP Tool wirklich deinstallieren?\n\nDeine Projekte und Einstellungen bleiben erhalten.", mbYesNo|mbIconQuest) != idYes {
+	if msgBox("XVY SP Tool wirklich deinstallieren?\n\nDeine Projekte und Einstellungen bleiben erhalten.", mbYesNo|mbIconQuest) != idYes {
 		return
 	}
-	ps := `foreach($p in @([Environment]::GetFolderPath('Programs'),[Environment]::GetFolderPath('Desktop'))){Remove-Item (Join-Path $p 'SP Tool.lnk') -Force -ErrorAction SilentlyContinue}`
+	ps := `foreach($p in @([Environment]::GetFolderPath('Programs'),[Environment]::GetFolderPath('Desktop'))){Remove-Item (Join-Path $p 'SP Tool.lnk'),(Join-Path $p 'XVY SP Tool.lnk') -Force -ErrorAction SilentlyContinue}`
 	_ = hidden("powershell", "-NoProfile", "-Command", ps).Run()
 	_ = hidden("reg", "delete", uninstKey, "/f").Run()
 	// The running exe cannot delete itself: let cmd remove the folder after we exit.
 	_ = hidden("cmd", "/c", "ping 127.0.0.1 -n 3 >nul & rmdir /s /q \""+installDir+"\"").Start()
-	msgBox("SP Tool wurde entfernt.", mbOK|mbIconInfo)
+	msgBox("XVY SP Tool wurde entfernt.", mbOK|mbIconInfo)
 }
 
 func copyFile(src, dst string) error {
@@ -262,7 +263,7 @@ var (
 	pShellExecute  = syscall.NewLazyDLL("shell32.dll").NewProc("ShellExecuteW")
 )
 
-const windowTitle = "SP Tool"
+const windowTitle = "XVY SP Tool"
 
 func focusExisting() {
 	t, _ := syscall.UTF16PtrFromString(windowTitle)
@@ -272,15 +273,15 @@ func focusExisting() {
 	}
 }
 
-// Dark title bar in the Turbo Design colours (Windows 10 20H1+ / Windows 11).
+// Dark title bar in the XVY colours (Windows 10 20H1+ / Windows 11).
 func styleWindow(hwnd uintptr) {
 	dark := int32(1)
 	pDwmSetAttr.Call(hwnd, 20, uintptr(unsafe.Pointer(&dark)), 4) // DWMWA_USE_IMMERSIVE_DARK_MODE
-	caption := uint32(0x000E0805)                                 // COLORREF 0x00BBGGRR = #05080E
+	caption := uint32(0x0008090A)                                 // COLORREF 0x00BBGGRR = #0A0908
 	pDwmSetAttr.Call(hwnd, 35, uintptr(unsafe.Pointer(&caption)), 4)
-	border := uint32(0x00FF7B1F) // #1F7BFF
+	border := uint32(0x0027A2C9) // #C9A227 (XVY gold)
 	pDwmSetAttr.Call(hwnd, 34, uintptr(unsafe.Pointer(&border)), 4)
-	text := uint32(0x00FBF3EE)
+	text := uint32(0x00E4EEF3) // #F3EEE4
 	pDwmSetAttr.Call(hwnd, 36, uintptr(unsafe.Pointer(&text)), 4)
 }
 

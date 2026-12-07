@@ -29,10 +29,10 @@ func TestBuildAppPackage(t *testing.T) {
 		rc.Close()
 		got[f.Name] = string(b)
 	}
-	if got["Turbo Designs SP Tool/SPTool.exe"] != "MZ fake exe" {
+	if got["XVY SP Tool/SPTool.exe"] != "MZ fake exe" {
 		t.Fatalf("exe missing: %v", got)
 	}
-	if !bytes.Contains([]byte(got["Turbo Designs SP Tool/LIES MICH.txt"]), []byte("Version 9.9.9")) {
+	if !bytes.Contains([]byte(got["XVY SP Tool/LIES MICH.txt"]), []byte("Version 9.9.9")) {
 		t.Fatal("readme missing version")
 	}
 }

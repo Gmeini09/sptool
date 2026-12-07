@@ -21,7 +21,7 @@ node scripts\build-windows.mjs
 if errorlevel 1 ( echo FEHLER beim Build - Text oben an Claude schicken. & pause & exit /b 1 )
 
 echo.
-echo Fertig! SPTool.exe und Turbo_Designs_SP_Tool.zip liegen hier:
-dir /b release\SPTool.exe release\Turbo_Designs_SP_Tool.zip
+echo Fertig! SPTool.exe und XVY_SP_Tool.zip liegen hier:
+dir /b release\SPTool.exe release\XVY_SP_Tool.zip
 explorer release
 pause

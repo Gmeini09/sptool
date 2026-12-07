@@ -31,7 +31,7 @@ jobs:
       - name: Hash
         shell: pwsh
         run: |
-          foreach ($f in 'release/SPTool.exe', 'release/Turbo_Designs_SP_Tool.zip') {
+          foreach ($f in 'release/SPTool.exe', 'release/XVY_SP_Tool.zip') {
             (Get-FileHash $f -Algorithm SHA256).Hash.ToLower() | Out-File "$f.sha256" -Encoding ascii -NoNewline
           }
       - uses: actions/upload-artifact@v4
@@ -40,12 +40,12 @@ jobs:
           retention-days: 30
           path: |
             release/SPTool.exe
-            release/Turbo_Designs_SP_Tool.zip
+            release/XVY_SP_Tool.zip
             release/*.sha256
       - if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
           draft: true # you check it and publish it yourself
           files: |
-            release/Turbo_Designs_SP_Tool.zip
-            release/Turbo_Designs_SP_Tool.zip.sha256
+            release/XVY_SP_Tool.zip
+            release/XVY_SP_Tool.zip.sha256

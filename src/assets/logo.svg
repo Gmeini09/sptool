@@ -1,17 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#7289FF"/>
-      <stop offset="1" stop-color="#5865F2"/>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF3C4"/>
+      <stop offset=".45" stop-color="#E6C45A"/>
+      <stop offset=".55" stop-color="#A8811C"/>
+      <stop offset="1" stop-color="#F0D77A"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="16" fill="#12151B"/>
-  <rect x="1" y="1" width="62" height="62" rx="15" fill="none" stroke="#242A34" stroke-width="2"/>
-  <g fill="url(#g)">
-    <rect x="13" y="27" width="5" height="10" rx="2.5"/>
-    <rect x="21" y="19" width="5" height="26" rx="2.5"/>
-    <rect x="29" y="12" width="6" height="40" rx="3"/>
-    <rect x="38" y="21" width="5" height="22" rx="2.5"/>
-    <rect x="46" y="28" width="5" height="8" rx="2.5"/>
-  </g>
+  <rect width="64" height="64" rx="14" fill="#0D0A05"/>
+  <rect x="1" y="1" width="62" height="62" rx="13" fill="none" stroke="#8C6D16" stroke-width="2"/>
+  <path d="M17 27 L15 13 L24 20 L32 9 L40 20 L49 13 L47 27 Z" fill="url(#g)" stroke="#5A430C" stroke-width="1" stroke-linejoin="round"/>
+  <text x="32" y="51" text-anchor="middle" font-family="Cinzel, 'Trajan Pro', Georgia, 'Times New Roman', serif" font-weight="900" font-size="20" fill="url(#g)">XV¥</text>
 </svg>

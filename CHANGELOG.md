@@ -6,6 +6,11 @@ jede Änderung ist eine Zeile mit `- `. Beim Bauen landet diese Datei in der App
 - Nach einem Update zeigt die App einmal „Neu in SP Tool …“, und unter Einstellungen → Updates steht der ganze Verlauf.
 Was ein Admin beim Verteilen selbst schreibt, ersetzt den Eintrag dieser Version bei allen Nutzern.
 
+## 1.11.0 – 07.12.2026
+- Neues Design: SP Tool heißt jetzt XVY SP Tool und kommt im Look von XV¥ Kaiserreich – schwarz und gold, mit Krone und XV¥-Wappen
+- Neues App-Symbol, neue Startanimation und Titelleiste in Gold; die Verknüpfung heißt jetzt „XVY SP Tool“ (die alte „SP Tool“-Verknüpfung wird ersetzt)
+- Deine Projekte, Sounds, Einstellungen und deine Lizenz bleiben wie sie sind
+
 ## 1.10.18 – 21.11.2026
 - Soundpacks werden jetzt mit den Schritten von OpenIV + ArchiveFix gebaut: Ist ein Sound länger als sein Platz, baut SP Tool WEAPONS_PLAYER.rpf bzw. RESIDENT.rpf wie OpenIV neu auf, und die Windows-App zieht die fertigen Dateien danach selbst auf deine ArchiveFix.exe. Die ZIP enthält dann schon die verschlüsselten Dateien – einfach in den sfx-Ordner ziehen
 - ArchiveFix wird auf Desktop, in Downloads und Dokumente gefunden, oder du trägst den Pfad unter Einstellungen › Erweitert ein (dort siehst du auch, ob die Schlüssel-Dateien da sind)

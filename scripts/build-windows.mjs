@@ -21,14 +21,14 @@ cpSync(resolve(root, 'dist'), resolve(win, 'web'), { recursive: true });
 writeFileSync(resolve(win, 'winres/winres.json'), JSON.stringify({
   RT_GROUP_ICON: { '#1': { '0000': ['icon-256.png', 'icon-48.png', 'icon-32.png', 'icon-16.png'] } },
   RT_MANIFEST: { '#1': { '0409': {
-    identity: { name: 'TurboDesign.SPTool', version: v4 }, description: 'SP Tool', 'minimum-os': 'win10',
+    identity: { name: 'TurboDesign.SPTool', version: v4 }, description: 'XVY SP Tool', 'minimum-os': 'win10',
     'execution-level': 'as invoker', 'dpi-awareness': 'per monitor v2', 'use-common-controls-v6': true,
   } } },
   RT_VERSION: { '#1': { '0000': {
     fixed: { file_version: v4, product_version: v4 },
     info: { '0409': {
-      CompanyName: 'Turbo Design', FileDescription: 'SP Tool - FiveM Soundpack Creator', ProductName: 'SP Tool',
-      LegalCopyright: `© ${new Date().getFullYear()} Turbo Design`, OriginalFilename: 'SPTool.exe', InternalName: 'SPTool',
+      CompanyName: 'XV¥ Kaiserreich', FileDescription: 'XVY SP Tool - FiveM Soundpack Creator', ProductName: 'XVY SP Tool',
+      LegalCopyright: `© ${new Date().getFullYear()} XV¥ Kaiserreich`, OriginalFilename: 'SPTool.exe', InternalName: 'SPTool',
       FileVersion: pkg.version, ProductVersion: pkg.version,
     } },
   } } },
@@ -40,17 +40,17 @@ run('go', ['build', '-mod=vendor', '-trimpath', '-ldflags', `-H=windowsgui -s -w
 console.log(`✓ release/SPTool.exe (v${pkg.version})`);
 
 // Distribution ZIP – always the same name, for every release and update.
-const ZIP_NAME = 'Turbo_Designs_SP_Tool.zip';
+const ZIP_NAME = 'XVY_SP_Tool.zip';
 const stage = resolve(root, 'release/zip-stage');
-const folder = resolve(stage, 'Turbo Designs SP Tool');
+const folder = resolve(stage, 'XVY SP Tool');
 rmSync(stage, { recursive: true, force: true });
 mkdirSync(folder, { recursive: true });
 cpSync(resolve(root, 'release/SPTool.exe'), resolve(folder, 'SPTool.exe'));
 writeFileSync(resolve(folder, 'LIES MICH.txt'), [
-  `SP Tool von Turbo Design - Version ${pkg.version}`,
+  `XVY SP Tool von XV¥ Kaiserreich - Version ${pkg.version}`,
   '',
   '1. ZIP entpacken.',
-  '2. SPTool.exe doppelklicken (installiert/aktualisiert und startet SP Tool).',
+  '2. SPTool.exe doppelklicken (installiert/aktualisiert und startet XVY SP Tool).',
   '3. Windows-Warnung: "Weitere Informationen" -> "Trotzdem ausfuehren".',
   '4. Mit Discord anmelden und deinen Lizenz-Key eingeben.',
   '   Die Lizenz wird an deine Discord-ID und deinen PC (Hardware-ID) gebunden.',
@@ -60,7 +60,7 @@ writeFileSync(resolve(folder, 'LIES MICH.txt'), [
 ].join('\r\n'));
 rmSync(resolve(root, 'release', ZIP_NAME), { force: true });
 // Windows has no zip command – PowerShell packs the same folder
-if (process.platform === 'win32') run('powershell', ['-NoProfile', '-Command', `Compress-Archive -Path 'Turbo Designs SP Tool' -DestinationPath '${resolve(root, 'release', ZIP_NAME)}' -Force`], { cwd: stage });
-else run('zip', ['-r', '-X', '-9', resolve(root, 'release', ZIP_NAME), 'Turbo Designs SP Tool'], { cwd: stage });
+if (process.platform === 'win32') run('powershell', ['-NoProfile', '-Command', `Compress-Archive -Path 'XVY SP Tool' -DestinationPath '${resolve(root, 'release', ZIP_NAME)}' -Force`], { cwd: stage });
+else run('zip', ['-r', '-X', '-9', resolve(root, 'release', ZIP_NAME), 'XVY SP Tool'], { cwd: stage });
 rmSync(stage, { recursive: true, force: true });
 console.log(`✓ release/${ZIP_NAME}`);

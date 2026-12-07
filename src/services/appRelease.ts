@@ -1,5 +1,5 @@
 // Admin only: pushes this SP Tool build to every user. The admin clicks „An alle verteilen“ (with „Was ist neu?“):
-// this build packs itself into Turbo_Designs_SP_Tool.zip and hands it to the license server. From then on every
+// this build packs itself into XVY_SP_Tool.zip and hands it to the license server. From then on every
 // user sees the update after login and decides whether to install it; key DMs carry this version too.
 // Nothing is pushed automatically – opening a newer build only shows that it could be pushed.
 import { api, ApiError, getAccount, isAdmin } from '../account/account';

@@ -34,7 +34,7 @@ function AuthShell({ children }: { children: ReactNode }) {
   return (
     <div className="welcome auth-screen">
       <section className="welcome-brand brand-hero">
-        <div className="row brand-row"><img className="brand-emblem" src="assets/brand/emblem.jpg" height={34} alt="" /><span className="brand-name" style={{ fontSize: 17 }}>SP Tool</span><span className="brand-by">von Turbo Design</span></div>
+        <div className="row brand-row"><img className="brand-emblem" src="assets/brand/emblem.jpg" height={34} alt="" /><span className="brand-name" style={{ fontSize: 17 }}>XVY SP Tool</span><span className="brand-by">von XV¥ Kaiserreich</span></div>
         <h1 className="shine-text">FiveM Soundpack Creator</h1>
         <p>Deine Lizenz ist an dein Discord-Konto und {thisDevice} gebunden.</p>
         <DecorWave className="welcome-wave" bars={120} />

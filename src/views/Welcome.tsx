@@ -12,7 +12,7 @@ import { accountsEnabled } from '../account/config';
 import { ActivationChecklist } from './Account';
 
 export const THEMES: Array<{ id: ThemeId; label: string; bg: string; side: string }> = [
-  { id: 'turbo', label: 'Turbo Design', bg: '#03050a', side: '#1f7bff' },
+  { id: 'turbo', label: 'XVY', bg: '#050403', side: '#c9a227' },
   { id: 'sp-dark', label: 'SP Dark', bg: '#08090C', side: '#12151B' },
   { id: 'pure-black', label: 'Tiefschwarz', bg: '#000000', side: '#0D0E10' },
   { id: 'graphite', label: 'Graphit', bg: '#121316', side: '#1D1F24' },
@@ -72,7 +72,7 @@ export function WelcomeView() {
   return (
     <div className="welcome">
       <section className="welcome-brand brand-hero">
-        <div className="row brand-row"><img className="brand-emblem" src="assets/brand/emblem.jpg" height={34} alt="" /><span className="brand-name" style={{ fontSize: 17 }}>SP Tool</span><span className="brand-by">von Turbo Design</span></div>
+        <div className="row brand-row"><img className="brand-emblem" src="assets/brand/emblem.jpg" height={34} alt="" /><span className="brand-name" style={{ fontSize: 17 }}>XVY SP Tool</span><span className="brand-by">von XV¥ Kaiserreich</span></div>
         <h1 className="shine-text">Soundpack-Ersteller für FiveM</h1>
         <p>Wähle eine Waffe, importier deine eigenen Sounds, bearbeite sie im Editor und bau dein eigenes Pack.</p>
         <DecorWave className="welcome-wave" bars={120} />

@@ -65,8 +65,8 @@ export function Sidebar() {
       <div className="brand">
         <img className="brand-emblem" src="assets/brand/emblem.jpg" alt="" />
         <div>
-          <div className="brand-name">SP Tool</div>
-          <div className="brand-sub">von Turbo Design</div>
+          <div className="brand-name">XVY SP Tool</div>
+          <div className="brand-sub">von XV¥ Kaiserreich</div>
         </div>
       </div>
       <nav className="nav" aria-label="Hauptmenü" ref={navRef}>
