@@ -59,13 +59,13 @@
 .create-steps button { display: flex; align-items: center; gap: 7px; background: none; border: 1px solid var(--border); color: var(--muted, inherit); border-radius: 999px; padding: 5px 12px 5px 5px; cursor: pointer; font: inherit; font-size: 13px; }
 .create-steps button span { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--border); font-size: 12px; }
 .create-steps li.on button { border-color: var(--accent); color: var(--text); }
-.create-steps li.on button span, .create-steps li.done button span { background: var(--accent); color: #fff; }
+.create-steps li.on button span, .create-steps li.done button span { background: var(--accent); color: var(--accent-ink); }
 .create-steps button:disabled { opacity: .5; cursor: default; }
 .create-weapons { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
 .create-weapon { display: flex; align-items: center; gap: 10px; padding: 16px; border: 1px solid var(--border); border-radius: 12px; background: none; color: inherit; font: inherit; cursor: pointer; text-align: left; }
 .create-weapon.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
 .cw-check { width: 20px; height: 20px; border-radius: 6px; border: 1px solid var(--border); display: grid; place-items: center; }
-.create-weapon.on .cw-check { background: var(--accent); border-color: var(--accent); color: #fff; }
+.create-weapon.on .cw-check { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .create-tabs { margin-bottom: 10px; }
 .create-tabs button { display: inline-flex; align-items: center; gap: 6px; }
 .create-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }

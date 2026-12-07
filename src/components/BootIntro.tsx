@@ -67,14 +67,14 @@ export function BootIntro() {
         <svg className="intro-turbine" viewBox="-120 -120 240 240">
           <defs>
             <linearGradient id="it-steel" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#fcf7ec" /><stop offset=".46" stopColor="#ab9f88" />
-              <stop offset=".54" stopColor="#6f6757" /><stop offset="1" stopColor="#eee5d2" />
+              <stop offset="0" stopColor="#f8fafd" /><stop offset=".46" stopColor="#a0a7b3" />
+              <stop offset=".54" stopColor="#646a75" /><stop offset="1" stopColor="#e0e5ed" />
             </linearGradient>
             <linearGradient id="it-blade" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stopColor="#2a2418" /><stop offset=".62" stopColor="#978a73" /><stop offset="1" stopColor="#e6c45a" />
+              <stop offset="0" stopColor="#24262c" /><stop offset=".62" stopColor="#8b929e" /><stop offset="1" stopColor="#ffffff" />
             </linearGradient>
             <radialGradient id="it-core" r=".5">
-              <stop offset="0" stopColor="#e6c45a" stopOpacity=".55" /><stop offset="1" stopColor="#c9a227" stopOpacity="0" />
+              <stop offset="0" stopColor="#ffffff" stopOpacity=".55" /><stop offset="1" stopColor="#dfe7f7" stopOpacity="0" />
             </radialGradient>
           </defs>
           {/* boost gauge: ticks light up as the rotor spools */}
@@ -84,16 +84,16 @@ export function BootIntro() {
             ))}
           </g>
           <circle className="intro-gauge" r="92" pathLength="100" />
-          <circle r="80" fill="#060504" stroke="url(#it-steel)" strokeWidth="7" />
-          <circle r="73" fill="none" stroke="#c9a227" strokeWidth="1" opacity=".7" />
+          <circle r="80" fill="#040405" stroke="url(#it-steel)" strokeWidth="7" />
+          <circle r="73" fill="none" stroke="#dfe7f7" strokeWidth="1" opacity=".7" />
           <circle className="intro-core" r="70" fill="url(#it-core)" />
           <g className="intro-rotor">
             <g className="intro-rotor-spin">
               {blades.map((a) => (
-                <path key={a} transform={`rotate(${a})`} d="M 12 -3.5 C 28 -11, 50 -18, 68 -11 C 61 -2, 40 5, 14 5 Z" fill="url(#it-blade)" stroke="#070605" strokeWidth="1" />
+                <path key={a} transform={`rotate(${a})`} d="M 12 -3.5 C 28 -11, 50 -18, 68 -11 C 61 -2, 40 5, 14 5 Z" fill="url(#it-blade)" stroke="#040405" strokeWidth="1" />
               ))}
               <circle r="16" fill="url(#it-steel)" />
-              <circle r="7" fill="#070605" stroke="#e6c45a" strokeWidth="1.5" />
+              <circle r="7" fill="#040405" stroke="#ffffff" strokeWidth="1.5" />
             </g>
           </g>
         </svg>

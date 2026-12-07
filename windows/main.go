@@ -277,11 +277,11 @@ func focusExisting() {
 func styleWindow(hwnd uintptr) {
 	dark := int32(1)
 	pDwmSetAttr.Call(hwnd, 20, uintptr(unsafe.Pointer(&dark)), 4) // DWMWA_USE_IMMERSIVE_DARK_MODE
-	caption := uint32(0x0008090A)                                 // COLORREF 0x00BBGGRR = #0A0908
+	caption := uint32(0x00070606)                                 // COLORREF 0x00BBGGRR = #060607
 	pDwmSetAttr.Call(hwnd, 35, uintptr(unsafe.Pointer(&caption)), 4)
-	border := uint32(0x0027A2C9) // #C9A227 (XVY gold)
+	border := uint32(0x00F7E7DF) // #DFE7F7 (XVY ice white)
 	pDwmSetAttr.Call(hwnd, 34, uintptr(unsafe.Pointer(&border)), 4)
-	text := uint32(0x00E4EEF3) // #F3EEE4
+	text := uint32(0x00F6F1EE) // #EEF1F6
 	pDwmSetAttr.Call(hwnd, 36, uintptr(unsafe.Pointer(&text)), 4)
 }
 

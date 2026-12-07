@@ -7,8 +7,8 @@ jede Änderung ist eine Zeile mit `- `. Beim Bauen landet diese Datei in der App
 Was ein Admin beim Verteilen selbst schreibt, ersetzt den Eintrag dieser Version bei allen Nutzern.
 
 ## 1.11.0 – 07.12.2026
-- Neues Design: SP Tool heißt jetzt XVY SP Tool und kommt im Look von XV¥ Kaiserreich – schwarz und gold, mit Krone und XV¥-Wappen
-- Neues App-Symbol, neue Startanimation und Titelleiste in Gold; die Verknüpfung heißt jetzt „XVY SP Tool“ (die alte „SP Tool“-Verknüpfung wird ersetzt)
+- Neues Design: SP Tool heißt jetzt XVY SP Tool und kommt im Look von XV¥ Kaiserreich – schwarz und eisweiß, mit dem XV¥-Logo
+- Neues App-Symbol, neue Startanimation und Titelleiste im XVY-Look; die Verknüpfung heißt jetzt „XVY SP Tool“ (die alte „SP Tool“-Verknüpfung wird ersetzt)
 - Deine Projekte, Sounds, Einstellungen und deine Lizenz bleiben wie sie sind
 
 ## 1.10.18 – 21.11.2026

@@ -12,7 +12,7 @@ import { accountsEnabled } from '../account/config';
 import { ActivationChecklist } from './Account';
 
 export const THEMES: Array<{ id: ThemeId; label: string; bg: string; side: string }> = [
-  { id: 'turbo', label: 'XVY', bg: '#050403', side: '#c9a227' },
+  { id: 'turbo', label: 'XVY', bg: '#030304', side: '#dfe7f7' },
   { id: 'sp-dark', label: 'SP Dark', bg: '#08090C', side: '#12151B' },
   { id: 'pure-black', label: 'Tiefschwarz', bg: '#000000', side: '#0D0E10' },
   { id: 'graphite', label: 'Graphit', bg: '#121316', side: '#1D1F24' },
