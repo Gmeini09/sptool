@@ -6,6 +6,11 @@ jede Änderung ist eine Zeile mit `- `. Beim Bauen landet diese Datei in der App
 - Nach einem Update zeigt die App einmal „Neu in SP Tool …“, und unter Einstellungen → Updates steht der ganze Verlauf.
 Was ein Admin beim Verteilen selbst schreibt, ersetzt den Eintrag dieser Version bei allen Nutzern.
 
+## 1.11.1 – 08.12.2026
+- Schalldämpfer repariert: Mit Schalldämpfer klang die Waffe im Spiel wie dein Nachlade-Sound. Die Sounds, die SP Tool bisher fürs Nachladen beschrieben hat, sind in GTA die Schalldämpfer-Schüsse – dort landet jetzt dein Schalldämpfer-Sound
+- Nachladen bleibt im Spiel vorerst original, bis der Test im Spiel die richtigen Nachlade-Sounds gefunden hat
+- Bau dein Soundpack einmal neu und installiere es, damit die Korrektur im Spiel ankommt
+
 ## 1.11.0 – 07.12.2026
 - Neues Design: SP Tool heißt jetzt XVY SP Tool und kommt im Look von XV¥ Kaiserreich – schwarz und eisweiß, mit dem XV¥-Logo
 - Neues App-Symbol, neue Startanimation und Titelleiste im XVY-Look; die Verknüpfung heißt jetzt „XVY SP Tool“ (die alte „SP Tool“-Verknüpfung wird ersetzt)

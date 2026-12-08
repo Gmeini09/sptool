@@ -67,7 +67,7 @@ test('original pack as template: a 3 s shot and a 4 s whole reload go in 1 : 1 â
   const f = files();
   const pack = openPack(f);
   let p = assign(newProject('Lang', ''), 'pistol', 'fire', { entryId: 'shot' });
-  p = assign(p, 'pistol', 'mag_out', { entryId: 'reload' });
+  p = assign(p, 'pistol', 'suppressed_fire', { entryId: 'reload' });
   for (const s of ['mag_in', 'slide', 'reload_finish']) p = assign(p, 'pistol', s, { entryId: SILENCE });
   const plan = planBuild(p, WEAPON_PROFILES, shipped, pack);
   const sig = (sec: number, sr: number, k: number) => ({ sampleRate: sr, channels: [Float32Array.from({ length: Math.round(sec * sr) }, (_, i) => Math.sin(i * k) * 0.45 * (1 - i / (sec * sr)))] });
@@ -99,7 +99,7 @@ test('original pack as template: a 3 s shot and a 4 s whole reload go in 1 : 1 â
   const a = streamToAudio(s).channels[0];
   assert.equal(a.length, shot.channels[0].length, 'shot 3 s');
   for (let i = 0; i < a.length; i += 997) assert.ok(Math.abs(a[i] - shot.channels[0][i]) < 1 / 16000);
-  const reloadIds = shipped.entries.filter((e) => e.weapon === 'pistol' && e.slot === 'mag_out' && e.file === 'F01').map((e) => e.stream);
+  const reloadIds = shipped.entries.filter((e) => e.weapon === 'pistol' && e.slot === 'suppressed_fire' && e.file === 'F01').map((e) => e.stream);
   const f01 = out.groups[idx.get('F01')![0]].awc.streams;
   for (const id of reloadIds) {
     const st = f01.find((x) => x.id === id)!;

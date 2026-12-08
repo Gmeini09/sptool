@@ -63,10 +63,17 @@ export const RETIRED: ReadonlyArray<Pick<MapEntry, 'file' | 'stream' | 'weapon'>
   { file: 'F01', stream: 509229805, weapon: 'pistol50' },
 ];
 const retired = (e: MapEntry) => RETIRED.some((r) => r.file === e.file && r.stream === e.stream && r.weapon === e.weapon);
+/**
+ * Up to 1.11.0 these F01 streams were mapped as reload ("Magazin raus"), so a reload was written into them – but they
+ * are the suppressed shots: with a suppressor the game played the reload. Their old reload entries must not come back
+ * through a local copy (saveMapping stores the whole mapping) or an older published mapping.
+ */
+export const SUPPRESSED_NOT_RELOAD: ReadonlySet<number> = new Set([72533553, 95500280, 102461967, 127674808, 158791555, 175160094, 262226908, 300446193, 322595178, 351424790, 467110165, 496212660, 525789822, 532075454]);
+const wrongReload = (e: MapEntry) => e.file === 'F01' && SUPPRESSED_NOT_RELOAD.has(e.stream) && /^(mag_out|mag_in|slide|reload_finish)$/.test(e.slot);
 
 /** Shipped + published mapping – what every user gets. */
 function baseMapping(): Mapping {
-  return { version: 1, updatedAt: 0, entries: dedupe([...parseMapping(shipped).entries, ...serverEntries().filter((e) => !retired(e))]) };
+  return { version: 1, updatedAt: 0, entries: dedupe([...parseMapping(shipped).entries, ...serverEntries().filter((e) => !retired(e) && !wrongReload(e))]) };
 }
 
 /** Shipped + published mapping + this PC's own edits (local edits win). */
@@ -79,7 +86,7 @@ export function loadMapping(): Mapping {
       const local = parseMapping(json);
       // shipped entries the user removed locally stay removed
       const removed = new Set<string>(Array.isArray(json.removed) ? json.removed.map(String) : []);
-      return { version: 1, updatedAt: local.updatedAt, entries: dedupe([...base.entries.filter((e) => !removed.has(ek(e))), ...local.entries.filter((e) => !retired(e))]) };
+      return { version: 1, updatedAt: local.updatedAt, entries: dedupe([...base.entries.filter((e) => !removed.has(ek(e))), ...local.entries.filter((e) => !retired(e) && !wrongReload(e))]) };
     }
   } catch { /* corrupt local copy → shipped only */ }
   return base;

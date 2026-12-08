@@ -1,5 +1,5 @@
 {
-  "$comment": "Stream-to-slot mapping shipped with SP Tool. Content-based (catalog file + hashed stream id). Shots, the files a creator replaces by hand in OpenIV: F03 = ptl_pistol.awc (Pistol) and F02 = ptl_50cal.awc (Pistol .50), plus each shot's second channel in F01 = weapons.awc (0x0F4DFCD5 and 0x1F246C4E, same length, envelope r > 0.93 in the original archives). F04 = ptl_combat.awc is the Combat Pistol – the .50 was wrongly written there up to 1.10.16 (see RETIRED in src/formats/mapping.ts). The MK2 shot has no entry of its own: GTA plays the Pistol's file for it (ptl_pistol.awc, heard in the original template) – see SAME_SOUND in src/projects/build.ts. Reloads: the three reload sets creators replace together with the shots (935 ms ×2, 1049 ms ×6, 821 ms ×6); SP Tool writes one reload for all pistols, so each set gets the whole reload. Admin tests / the search test refine this and are published via the license server.",
+  "$comment": "Stream-to-slot mapping shipped with SP Tool. Content-based (catalog file + hashed stream id). Shots, the files a creator replaces by hand in OpenIV: F03 = ptl_pistol.awc (Pistol) and F02 = ptl_50cal.awc (Pistol .50), plus each shot's second channel in F01 = weapons.awc (0x0F4DFCD5 and 0x1F246C4E, same length, envelope r > 0.93 in the original archives). F04 = ptl_combat.awc is the Combat Pistol – the .50 was wrongly written there up to 1.10.16 (see RETIRED in src/formats/mapping.ts). The MK2 shot has no entry of its own: GTA plays the Pistol's file for it (ptl_pistol.awc, heard in the original template) – see SAME_SOUND in src/projects/build.ts. Reloads: the three reload sets creators replace together with the shots (935 ms ×2, 1049 ms ×6, 821 ms ×6); SP Tool writes one reload for all pistols, so each set gets the whole reload. Admin tests / the search test refine this and are published via the license server. 1.11.1: the three F01 sets (935 ms ×2, 1049 ms ×6, 821 ms ×6) are the suppressed shots, not reloads – 0.8–1 s long with 6 equal variations like shots (reload/mechanics median 0.14 s), and writing a reload there made the suppressor sound like a reload in the game. Reloads stay unmapped until the in-game search test finds them.",
   "version": 1,
   "updatedAt": 1794528000000,
   "entries": [
@@ -31,85 +31,85 @@
       "file": "F01",
       "stream": 158791555,
       "weapon": "pistol",
-      "slot": "mag_out"
+      "slot": "suppressed_fire"
     },
     {
       "file": "F01",
       "stream": 262226908,
       "weapon": "pistol",
-      "slot": "mag_out"
+      "slot": "suppressed_fire"
     },
     {
       "file": "F01",
       "stream": 175160094,
       "weapon": "pistol_mk2",
-      "slot": "mag_out"
+      "slot": "suppressed_fire"
     },
     {
       "file": "F01",
       "stream": 300446193,
       "weapon": "pistol_mk2",
-      "slot": "mag_out"
+      "slot": "suppressed_fire"
     },
     {
       "file": "F01",
       "stream": 351424790,
       "weapon": "pistol_mk2",
-      "slot": "mag_out"
+      "slot": "suppressed_fire"
     },
     {
       "file": "F01",
       "stream": 467110165,
       "weapon": "pistol_mk2",
-      "slot": "mag_out"
+      "slot": "suppressed_fire"
     },
     {
       "file": "F01",
       "stream": 525789822,
       "weapon": "pistol_mk2",
-      "slot": "mag_out"
+      "slot": "suppressed_fire"
     },
     {
       "file": "F01",
       "stream": 532075454,
       "weapon": "pistol_mk2",
-      "slot": "mag_out"
+      "slot": "suppressed_fire"
     },
     {
       "file": "F01",
       "stream": 72533553,
       "weapon": "pistol50",
-      "slot": "mag_out"
+      "slot": "suppressed_fire"
     },
     {
       "file": "F01",
       "stream": 95500280,
       "weapon": "pistol50",
-      "slot": "mag_out"
+      "slot": "suppressed_fire"
     },
     {
       "file": "F01",
       "stream": 102461967,
       "weapon": "pistol50",
-      "slot": "mag_out"
+      "slot": "suppressed_fire"
     },
     {
       "file": "F01",
       "stream": 127674808,
       "weapon": "pistol50",
-      "slot": "mag_out"
+      "slot": "suppressed_fire"
     },
     {
       "file": "F01",
       "stream": 322595178,
       "weapon": "pistol50",
-      "slot": "mag_out"
+      "slot": "suppressed_fire"
     },
     {
       "file": "F01",
       "stream": 496212660,
       "weapon": "pistol50",
-      "slot": "mag_out"
+      "slot": "suppressed_fire"
     }
   ]
 }

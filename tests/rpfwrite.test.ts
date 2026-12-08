@@ -64,7 +64,7 @@ const tone = (sec: number, sr = 44100, f = 0.05) => ({ sampleRate: sr, channels:
 function longProject() {
   let p = newProject('Lang', '');
   p = assign(p, 'pistol', 'fire', { entryId: 'shot' });
-  p = assign(p, 'pistol', 'mag_out', { entryId: 'reload' });
+  p = assign(p, 'pistol', 'suppressed_fire', { entryId: 'reload' });
   for (const s of ['mag_in', 'slide', 'reload_finish']) p = assign(p, 'pistol', s, { entryId: SILENCE });
   return p;
 }
@@ -93,7 +93,7 @@ test('OPEN template: a 3 s shot and a 4 s reload go in whole – the archives ar
   const idx = indexPack(out);
   const pistolShot = out.groups[idx.get('F03')![0]].awc.streams.find((s) => s.id === 277856074)!;
   assert.equal(streamToAudio(pistolShot).channels[0].length, shot.channels[0].length, 'shot 1 : 1');
-  const reloadId = shipped.entries.find((e) => e.weapon === 'pistol' && e.slot === 'mag_out')!.stream;
+  const reloadId = shipped.entries.find((e) => e.weapon === 'pistol' && e.slot === 'suppressed_fire')!.stream;
   const f01 = out.groups[idx.get('F01')![0]].awc.streams.find((s) => s.id === reloadId)!;
   assert.equal(f01.format.sampleRate, 48000);
   assert.equal(f01.format.samples, reload.channels[0].length, 'reload 1 : 1');
